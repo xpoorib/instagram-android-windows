@@ -23,12 +23,14 @@ public sealed class VerifiedDownloader : IDownloader
     private readonly HttpClient _httpClient;
 
     public VerifiedDownloader(IAppLogger logger)
+        : this(logger, new HttpClient { Timeout = TimeSpan.FromMinutes(30) })
+    {
+    }
+
+    internal VerifiedDownloader(IAppLogger logger, HttpClient httpClient)
     {
         _logger = logger ?? throw new ArgumentNullException(nameof(logger));
-        _httpClient = new HttpClient
-        {
-            Timeout = TimeSpan.FromMinutes(30)
-        };
+        _httpClient = httpClient ?? throw new ArgumentNullException(nameof(httpClient));
         _httpClient.DefaultRequestHeaders.UserAgent.ParseAdd("InstagramRuntime/1.0 (Windows desktop application)");
     }
 
@@ -109,6 +111,9 @@ public sealed class VerifiedDownloader : IDownloader
                     $"SHA-1 mismatch for '{url}'. Expected '{expectedSha1Hex}' but got '{actualSha1}'. The download was discarded.");
             }
 
+            // Windows does not allow moving a file while our FileShare.None handle is open.
+            // Close it only after checksum verification, before publishing the file.
+            await destination.DisposeAsync();
             progress?.Report(100.0);
             File.Move(tempPath, destinationPath, overwrite: true);
             _logger.Information(nameof(VerifiedDownloader), $"Download complete and verified: '{destinationPath}' ({downloaded} bytes).");
