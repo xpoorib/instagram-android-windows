@@ -30,7 +30,20 @@ jobs:
         run: dotnet build InstagramRuntime.sln -c Release --no-restore
 
       - name: Test
-        run: dotnet test InstagramRuntime.sln -c Release --no-build --logger "console;verbosity=normal"
+        shell: pwsh
+        run: |
+          dotnet test InstagramRuntime.sln -c Release --no-build --logger "console;verbosity=normal" 2>&1 | Tee-Object -FilePath test-output.txt
+          $testExit = $LASTEXITCODE
+          if ($testExit -ne 0) {
+            $lines = Get-Content test-output.txt
+            for ($i = 0; $i -lt $lines.Count; $i++) {
+              if ($lines[$i] -match '(Failed |Error Message:|Expected:|Actual:|Error:)') {
+                $text = $lines[$i].Replace('%', '%25').Replace("`r", '%0D').Replace("`n", '%0A')
+                Write-Output "::error::$text"
+              }
+            }
+            exit $testExit
+          }
 
       - name: Publish self-contained app
         run: dotnet publish src/InstagramRuntime.App/InstagramRuntime.App.csproj -c Release -r win-x64 --self-contained true -p:PublishSingleFile=true -o publish

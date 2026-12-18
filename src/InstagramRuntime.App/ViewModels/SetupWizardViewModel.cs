@@ -348,27 +348,7 @@ public sealed class SetupWizardViewModel : ViewModelBase
             Report("Android command-line tools are already installed.");
         }
 
-        var missing = new List<string>();
-        if (!_sdkManager.HasPlatformTools)
-        {
-            missing.Add("platform-tools");
-        }
-
-        if (!_sdkManager.HasEmulator)
-        {
-            missing.Add("emulator");
-        }
-
-        if (missing.Count > 0)
-        {
-            await _sdkManager.InstallPackagesAsync(missing, progress, ct);
-        }
-        else
-        {
-            Report("platform-tools and emulator are already installed.");
-        }
-
-        Report("SDK components are ready.");
+        Report("Command-line tools are ready. SDK packages will be installed after license acceptance.");
         return true;
     }
 
@@ -377,7 +357,7 @@ public sealed class SetupWizardViewModel : ViewModelBase
         if (_settings.LicensesAccepted)
         {
             Report("Android SDK licenses were already accepted.");
-            return true;
+            return await InstallRequiredToolsAsync(ct);
         }
 
         if (!LicensesChecked)
@@ -391,6 +371,17 @@ public sealed class SetupWizardViewModel : ViewModelBase
         await _sdkManager.AcceptLicensesAsync(ct);
         _configStore.Save(_settings);
         Report("Licenses accepted.");
+        return await InstallRequiredToolsAsync(ct);
+    }
+
+    private async Task<bool> InstallRequiredToolsAsync(CancellationToken ct)
+    {
+        var missing = new List<string>();
+        if (!_sdkManager.HasPlatformTools) missing.Add("platform-tools");
+        if (!_sdkManager.HasEmulator) missing.Add("emulator");
+        if (missing.Count > 0)
+            await _sdkManager.InstallPackagesAsync(missing, new Progress<string>(Report), ct);
+        Report("SDK components are ready.");
         return true;
     }
 
