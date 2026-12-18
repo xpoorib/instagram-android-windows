@@ -1,4 +1,5 @@
 using System.IO;
+using InstagramRuntime.Android;
 using InstagramRuntime.Core.Enums;
 using InstagramRuntime.Core.Models;
 using InstagramRuntime.Infrastructure;

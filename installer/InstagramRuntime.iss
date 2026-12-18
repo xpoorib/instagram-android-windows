@@ -33,8 +33,7 @@ Name: "english"; MessagesFile: "compiler:Default.isl"
 Name: "desktopicon"; Description: "{cm:CreateDesktopIcon}"; GroupDescription: "{cm:AdditionalIcons}"; Flags: unchecked
 
 [Files]
-Source: "..\publish\{#MyAppExeName}"; DestDir: "{app}"; Flags: ignoreversion
-Source: "..\publish\*"; DestDir: "{app}"; Flags: ignoreversion recursesubdirs createallsubdirs skipifsourcedoesntexist
+Source: "..\publish\*"; DestDir: "{app}"; Flags: ignoreversion recursesubdirs createallsubdirs
 
 [Icons]
 Name: "{group}\{#MyAppName}"; Filename: "{app}\{#MyAppExeName}"
@@ -43,32 +42,3 @@ Name: "{autodesktop}\{#MyAppName}"; Filename: "{app}\{#MyAppExeName}"; Tasks: de
 [Run]
 Filename: "{app}\{#MyAppExeName}"; Description: "{cm:LaunchProgram,{#MyAppName}}"; Flags: nowait postinstall skipifsilent
 
-[Code]
-var
-  RemoveDataPage: TInputQueryWizardPage;
-
-procedure InitializeWizard;
-begin
-  RemoveDataPage := CreateInputQueryPage(wpWelcome,
-    'Remove runtime data on uninstall?',
-    'Remove Android runtime data',
-    'The Android SDK, virtual devices and settings stored in %LOCALAPPDATA%\InstagramRuntime can be removed when uninstalling. ' +
-    'Choose "No" to keep them (for example when reinstalling).');
-  RemoveDataPage.Add('Remove runtime data:', False);
-  RemoveDataPage.Values[0] := True;
-end;
-
-procedure CurUninstallStepChanged(CurUninstallStep: TUninstallStep);
-var
-  DataDir: String;
-begin
-  if CurUninstallStep = usUninstall then
-  begin
-    if RemoveDataPage.Values[0] then
-    begin
-      DataDir := ExpandConstant('{localappdata}\InstagramRuntime');
-      if DirExists(DataDir) then
-        DelTree(DataDir, True, True, True);
-    end;
-  end;
-end;

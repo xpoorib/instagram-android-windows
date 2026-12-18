@@ -36,13 +36,12 @@ jobs:
         run: dotnet publish src/InstagramRuntime.App/InstagramRuntime.App.csproj -c Release -r win-x64 --self-contained true -p:PublishSingleFile=true -o publish
 
       - name: Build installer (Inno Setup)
-        if: always()
         run: |
           $iscc = "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe"
           if (Test-Path $iscc) {
             & $iscc installer\InstagramRuntime.iss
           } else {
-            Write-Warning "Inno Setup not found on this runner; skipping installer build."
+            throw "Inno Setup not found on this runner."
           }
 
       - name: Upload installer artifact

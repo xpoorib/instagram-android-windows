@@ -76,7 +76,7 @@ public sealed class EnvironmentDetector : IEnvironmentDetector
         return info;
     }
 
-    internal static string FormatBytes(long bytes)
+    public static string FormatBytes(long bytes)
     {
         if (bytes >= 1024L * 1024 * 1024)
         {

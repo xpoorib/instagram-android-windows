@@ -102,6 +102,21 @@ public sealed class SetupWizardViewModel : ViewModelBase
         _ => string.Empty
     };
 
+    public string StepDescription => CurrentStep switch
+    {
+        SetupStep.Welcome => "Set up the official Android Emulator and install Instagram through Google Play.",
+        SetupStep.SystemCheck => "Check the resources and Windows environment.",
+        SetupStep.Virtualization => "Check hardware virtualization and Windows Hypervisor Platform.",
+        SetupStep.SdkComponents => "Install the Android SDK tools.",
+        SetupStep.Licenses => "Review and accept the applicable Android SDK licenses.",
+        SetupStep.SystemImage => "Install the Android system image.",
+        SetupStep.CreateDevice => "Create an Android virtual device.",
+        SetupStep.BootTest => "Start Android and check its boot status.",
+        SetupStep.InstallInstagram => "Install Instagram using Google Play or a legitimately obtained APK.",
+        _ => "Setup is complete."
+    };
+    public bool ShowLog => !IsWelcomeStep && !IsCompleteStep;
+
     public string StepPositionText => $"Step {(int)CurrentStep + 1} of 10";
 
     public bool IsLicenseStep => CurrentStep == SetupStep.Licenses;
