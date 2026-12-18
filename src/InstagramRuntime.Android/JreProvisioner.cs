@@ -61,7 +61,7 @@ public sealed class JreProvisioner
         (string downloadUrl, string checksum) = await GetLatestJreAssetAsync(cancellationToken);
 
         string tempZip = Path.Combine(sdkRoot, "temurin-jre.zip");
-        await _downloader.DownloadAsync(new Uri(downloadUrl), tempZip, expectedSha256Hex: checksum, progress: null, cancellationToken);
+        await _downloader.DownloadAsync(new Uri(downloadUrl), tempZip, expectedSha256Hex: checksum, progress: null, cancellationToken: cancellationToken);
 
         progress?.Report("Extracting the Java runtime...");
         string extractDir = Path.Combine(sdkRoot, "jre-extract");

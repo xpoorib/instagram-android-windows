@@ -32,7 +32,7 @@ public sealed class SharedFolderService : ISharedFolderService
 
     public string SharedFolderPath =>
         string.IsNullOrWhiteSpace(_settings.SharedFolderPath)
-            ? RuntimePaths.DefaultSharedFolder
+            ? Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.MyPictures), "InstagramRuntime")
             : _settings.SharedFolderPath;
 
     public void EnsureSharedFolderExists()
