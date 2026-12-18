@@ -1,0 +1,59 @@
+<UserControl x:Class="InstagramRuntime.App.Views.SettingsView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:core="clr-namespace:InstagramRuntime.Core.Enums;assembly=InstagramRuntime.Core"
+             Background="{DynamicResource BackgroundBrush}">
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <StackPanel Margin="36">
+            <TextBlock Text="Runtime Settings" Style="{StaticResource HeadingText}"/>
+
+            <Border Style="{StaticResource Card}">
+                <StackPanel>
+                    <TextBlock Text="Performance" Style="{StaticResource SubHeadingText}"/>
+                    <TextBlock Text="Performance profile"/>
+                    <ComboBox SelectedItem="{Binding PerformanceProfile}" Width="260" HorizontalAlignment="Left" Margin="0,6,0,0">
+                        <ComboBoxItem Content="Low resource" Tag="{x:Static core:PerformanceProfile.LowResource}"/>
+                        <ComboBoxItem Content="Balanced" Tag="{x:Static core:PerformanceProfile.Balanced}"/>
+                        <ComboBoxItem Content="High performance" Tag="{x:Static core:PerformanceProfile.HighPerformance}"/>
+                    </ComboBox>
+                    <TextBlock Text="The profile sizes newly created virtual devices. Existing devices keep their hardware settings (see Device Manager)." Style="{StaticResource SecondaryText}" Margin="0,6,0,0"/>
+                </StackPanel>
+            </Border>
+
+            <Border Style="{StaticResource Card}">
+                <StackPanel>
+                    <TextBlock Text="Installation paths" Style="{StaticResource SubHeadingText}"/>
+                    <TextBlock><Run Text="Android SDK: "/><Run Text="{Binding SdkRoot, Mode=OneWay}"/></TextBlock>
+                    <TextBlock Margin="0,6,0,0"><Run Text="Active virtual device: "/><Run Text="{Binding AvdName, Mode=OneWay}"/></TextBlock>
+                    <TextBlock Margin="0,6,0,0"><Run Text="System image: "/><Run Text="{Binding SystemImage, Mode=OneWay}"/></TextBlock>
+                    <TextBlock Text="Shared folder" Margin="0,12,0,4"/>
+                    <StackPanel Orientation="Horizontal">
+                        <TextBox Text="{Binding SharedFolderPath}" Width="420" Margin="0,0,8,0"/>
+                        <Button Content="Browse..." Style="{StaticResource SecondaryButton}" Click="BrowseFolderButton_Click"/>
+                    </StackPanel>
+                </StackPanel>
+            </Border>
+
+            <Border Style="{StaticResource Card}">
+                <StackPanel>
+                    <TextBlock Text="Emulator boot behavior" Style="{StaticResource SubHeadingText}"/>
+                    <CheckBox Content="Cold boot (do not load snapshot)" IsChecked="{Binding ColdBoot}"/>
+                    <CheckBox Content="Wipe device data on next start" IsChecked="{Binding WipeDataOnNextStart}"/>
+                    <TextBlock Text="Wiping deletes all Android data (apps, photos, accounts) on the next emulator start. The virtual device itself is kept." Style="{StaticResource SecondaryText}"/>
+                </StackPanel>
+            </Border>
+
+            <Border Style="{StaticResource Card}">
+                <StackPanel>
+                    <TextBlock Text="Danger zone" Style="{StaticResource SubHeadingText}"/>
+                    <Button Content="Reset emulator data on next start..." Style="{StaticResource SecondaryButton}" Command="{Binding ResetEmulatorDataCommand}" HorizontalAlignment="Left"/>
+                </StackPanel>
+            </Border>
+
+            <StackPanel Orientation="Horizontal">
+                <Button Content="Save settings" Style="{StaticResource PrimaryButton}" Command="{Binding SaveCommand}" MinWidth="140"/>
+            </StackPanel>
+            <TextBlock Text="{Binding StatusMessage}" Style="{StaticResource StatusText}"/>
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

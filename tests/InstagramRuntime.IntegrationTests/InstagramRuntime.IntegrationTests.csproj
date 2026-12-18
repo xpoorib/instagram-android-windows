@@ -1,0 +1,25 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <RootNamespace>InstagramRuntime.IntegrationTests</RootNamespace>
+    <AssemblyName>InstagramRuntime.IntegrationTests</AssemblyName>
+    <IsPackable>false</IsPackable>
+    <IsTestProject>true</IsTestProject>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.NET.Test.Sdk" Version="17.11.1" />
+    <PackageReference Include="xunit" Version="2.9.2" />
+    <PackageReference Include="xunit.runner.visualstudio" Version="2.8.2" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\InstagramRuntime.Core\InstagramRuntime.Core.csproj" />
+    <ProjectReference Include="..\..\src\InstagramRuntime.Infrastructure\InstagramRuntime.Infrastructure.csproj" />
+    <ProjectReference Include="..\..\src\InstagramRuntime.Android\InstagramRuntime.Android.csproj" />
+    <ProjectReference Include="..\..\src\InstagramRuntime.Windows\InstagramRuntime.Windows.csproj" />
+    <ProjectReference Include="..\..\src\InstagramRuntime.Diagnostics\InstagramRuntime.Diagnostics.csproj" />
+  </ItemGroup>
+
+</Project>

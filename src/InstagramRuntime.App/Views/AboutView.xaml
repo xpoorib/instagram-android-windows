@@ -1,0 +1,33 @@
+<UserControl x:Class="InstagramRuntime.App.Views.AboutView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             Background="{DynamicResource BackgroundBrush}">
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <StackPanel Margin="36">
+            <TextBlock Text="About" Style="{StaticResource HeadingText}"/>
+
+            <Border Style="{StaticResource Card}">
+                <StackPanel>
+                    <TextBlock Text="Instagram Runtime for Windows" Style="{StaticResource SubHeadingText}"/>
+                    <TextBlock><Run Text="Version: "/><Run Text="{Binding Version, Mode=OneWay}"/></TextBlock>
+                    <TextBlock Margin="0,10,0,0" Text="{Binding Disclaimer}"/>
+                </StackPanel>
+            </Border>
+
+            <Border Style="{StaticResource Card}">
+                <StackPanel>
+                    <TextBlock Text="Official sources" Style="{StaticResource SubHeadingText}"/>
+                    <TextBlock Text="All Android components are downloaded from Google's official servers (dl.google.com). The Java runtime is downloaded from the official Eclipse Adoptium API. Instagram itself is installed from Google Play on the device, or from an APK file you provide."/>
+                    <StackPanel Orientation="Horizontal" Margin="0,12,0,0">
+                        <Button Content="Android developer site" Style="{StaticResource SecondaryButton}"
+                                Command="{Binding OpenLinkCommand}" CommandParameter="https://developer.android.com/studio"/>
+                        <Button Content="SDK license terms" Style="{StaticResource SecondaryButton}"
+                                Command="{Binding OpenLinkCommand}" CommandParameter="https://developer.android.com/studio/terms"/>
+                        <Button Content="Eclipse Adoptium" Style="{StaticResource SecondaryButton}"
+                                Command="{Binding OpenLinkCommand}" CommandParameter="https://adoptium.net"/>
+                    </StackPanel>
+                </StackPanel>
+            </Border>
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

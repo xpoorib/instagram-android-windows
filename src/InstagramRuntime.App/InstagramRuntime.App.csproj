@@ -1,0 +1,22 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <RootNamespace>InstagramRuntime.App</RootNamespace>
+    <AssemblyName>InstagramRuntime</AssemblyName>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <NoWarn>$(NoWarn);CS1591</NoWarn>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\InstagramRuntime.Core\InstagramRuntime.Core.csproj" />
+    <ProjectReference Include="..\InstagramRuntime.Infrastructure\InstagramRuntime.Infrastructure.csproj" />
+    <ProjectReference Include="..\InstagramRuntime.Android\InstagramRuntime.Android.csproj" />
+    <ProjectReference Include="..\InstagramRuntime.Windows\InstagramRuntime.Windows.csproj" />
+    <ProjectReference Include="..\InstagramRuntime.Diagnostics\InstagramRuntime.Diagnostics.csproj" />
+  </ItemGroup>
+
+</Project>
