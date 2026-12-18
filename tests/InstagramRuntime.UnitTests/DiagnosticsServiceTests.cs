@@ -116,7 +116,8 @@ public sealed class DiagnosticsServiceTests
 
         string json = DiagnosticsService.RedactSettings(settings);
 
-        Assert.Contains("C:\\sdk", json);
+        using var document = System.Text.Json.JsonDocument.Parse(json);
+        Assert.Equal(settings.SdkRoot, document.RootElement.GetProperty("SdkRoot").GetString());
         Assert.DoesNotContain("password", json, System.StringComparison.OrdinalIgnoreCase);
     }
 }
