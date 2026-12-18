@@ -179,7 +179,7 @@ internal sealed class FakeProcessHandle : IProcessHandle
     public int ExitCode => _exitCode;
     public StreamReader StandardOutput => new(_stdout, Encoding.UTF8, leaveOpen: true);
     public StreamReader StandardError => new(_stderr, Encoding.UTF8, leaveOpen: true);
-    public StreamWriter StandardInput => new(_stdin, Encoding.UTF8, leaveOpen: true);
+    public StreamWriter StandardInput => new(_stdin, new UTF8Encoding(false), leaveOpen: true);
 
     public Task WaitForExitAsync(CancellationToken cancellationToken) => _exited.Task.WaitAsync(cancellationToken);
 

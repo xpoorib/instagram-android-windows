@@ -159,13 +159,14 @@ public sealed class ProcessRunner : IProcessRunner
         // so the child observes EOF after the scripted input.
         try
         {
+            StreamWriter stdin = handle.StandardInput;
             if (options.StandardInput is not null)
             {
-                await handle.StandardInput.WriteAsync(options.StandardInput);
-                await handle.StandardInput.FlushAsync();
+                await stdin.WriteAsync(options.StandardInput);
+                await stdin.FlushAsync();
             }
 
-            handle.StandardInput.Close();
+            stdin.Close();
         }
         catch (Exception ex)
         {

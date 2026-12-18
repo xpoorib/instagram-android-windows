@@ -60,8 +60,8 @@ public sealed class SdkRepositoryClient
         string hostArch = CurrentHostArch;
 
         var filtered = all
-            .Where(c => string.Equals(c.HostOs, hostOs, StringComparison.OrdinalIgnoreCase)
-                     && string.Equals(c.HostArch, hostArch, StringComparison.OrdinalIgnoreCase))
+            .Where(c => (string.IsNullOrEmpty(c.HostOs) || string.Equals(c.HostOs, hostOs, StringComparison.OrdinalIgnoreCase))
+                     && (string.IsNullOrEmpty(c.HostArch) || string.Equals(c.HostArch, hostArch, StringComparison.OrdinalIgnoreCase)))
             .ToList();
 
         _logger.Information(nameof(SdkRepositoryClient),
@@ -108,7 +108,7 @@ public sealed class SdkRepositoryClient
 
         foreach (XElement package in document.Descendants().Where(e => e.Name.LocalName == "remotePackage"))
         {
-            string? path = ChildValue(package, "path");
+            string? path = (string?)package.Attribute("path") ?? ChildValue(package, "path");
             if (!string.Equals(path, packagePath, StringComparison.Ordinal))
             {
                 continue;
