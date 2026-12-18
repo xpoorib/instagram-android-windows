@@ -48,6 +48,24 @@ jobs:
       - name: Publish self-contained app
         run: dotnet publish src/InstagramRuntime.App/InstagramRuntime.App.csproj -c Release -r win-x64 --self-contained true -p:PublishSingleFile=true -o publish
 
+      - name: Smoke test published application startup
+        shell: pwsh
+        run: |
+          $process = Start-Process -FilePath (Join-Path $PWD "publish/InstagramRuntime.exe") -PassThru
+          try {
+            $deadline = (Get-Date).AddSeconds(45)
+            $started = $false
+            while ((Get-Date) -lt $deadline) {
+              Start-Sleep -Seconds 2
+              $process.Refresh()
+              if ($process.HasExited) { throw "Application exited during startup (exit code $($process.ExitCode))." }
+              if ($process.MainWindowTitle -eq "Instagram Runtime for Windows") { $started = $true; break }
+            }
+            if (-not $started) { throw "Application main window did not appear within 45 seconds; title: $($process.MainWindowTitle)" }
+          } finally {
+            if (-not $process.HasExited) { Stop-Process -Id $process.Id -Force }
+          }
+
       - name: Build installer (Inno Setup)
         run: |
           $iscc = "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe"
