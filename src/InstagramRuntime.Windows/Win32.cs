@@ -6,8 +6,13 @@ namespace InstagramRuntime.Windows;
 /// <summary>Shared Win32 interop helpers for the Windows integration layer.</summary>
 internal static class Win32
 {
-    /// <summary>PF_VIRTUALIZATION_AVAILABLE (winnt.h).</summary>
+    /// <summary>PF_VIRT_FIRMWARE_ENABLED (winnt.h).</summary>
     public const uint PfVirtualizationAvailable = 21;
+
+    // WHvCapabilityCodeHypervisorPresent = 0; WHV_CAPABILITY.HypervisorPresent is a BOOL.
+    [DllImport("WinHvPlatform.dll", ExactSpelling = true)]
+    public static extern int WHvGetCapability(int capabilityCode, out int capabilityBuffer,
+        uint capabilityBufferSize, out uint writtenSize);
 
     [DllImport("kernel32.dll", SetLastError = true)]
     public static extern bool IsProcessorFeaturePresent(uint processorFeature);

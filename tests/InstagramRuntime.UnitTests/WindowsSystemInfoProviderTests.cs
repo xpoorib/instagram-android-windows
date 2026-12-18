@@ -37,4 +37,17 @@ public sealed class WindowsSystemInfoProviderTests
         Assert.False(string.IsNullOrWhiteSpace(info.DiskName));
         Assert.True(info.FreeDiskBytes >= 0);
     }
+    [Theory]
+    [InlineData(false, false, false, false)]
+    [InlineData(true, false, true, false)]
+    [InlineData(false, true, true, true)]
+    [InlineData(true, true, true, true)]
+    public void ResolveVirtualizationCapabilities_UsesRealHypervisorCapability(
+        bool firmware, bool hypervisorPresent, bool expectedVirtualization, bool expectedWhpx)
+    {
+        var result = WindowsSystemInfoProvider.ResolveVirtualizationCapabilities(firmware, hypervisorPresent);
+        Assert.Equal(expectedVirtualization, result.VirtualizationSupported);
+        Assert.Equal(expectedWhpx, result.WhpxAvailable);
+    }
+
 }

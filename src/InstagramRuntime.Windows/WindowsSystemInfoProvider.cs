@@ -39,8 +39,10 @@ public sealed class WindowsSystemInfoProvider : ISystemInfoProvider
         info.GpuName = ReadGpuName();
         ReadDiskInfo(info);
 
-        info.VirtualizationSupported = Win32.IsProcessorFeaturePresent(Win32.PfVirtualizationAvailable);
-        info.WhpxAvailable = IsWhpxAvailable();
+        bool firmwareEnabled = Win32.IsProcessorFeaturePresent(Win32.PfVirtualizationAvailable);
+        bool whpxAvailable = IsWhpxAvailable();
+        (info.VirtualizationSupported, info.WhpxAvailable) =
+            ResolveVirtualizationCapabilities(firmwareEnabled, whpxAvailable);
         info.HyperVAvailable = IsHyperVAvailable();
 
         return info;
@@ -153,25 +155,23 @@ public sealed class WindowsSystemInfoProvider : ISystemInfoProvider
         }
     }
 
+    // PF_VIRT_FIRMWARE_ENABLED can report false when a hypervisor is already
+    // active. A successful WHPX hypervisor capability probe is positive evidence
+    // that the Windows hypervisor is available, even in that case.
+    internal static (bool VirtualizationSupported, bool WhpxAvailable) ResolveVirtualizationCapabilities(
+        bool firmwareEnabled, bool whpxHypervisorPresent)
+        => (firmwareEnabled || whpxHypervisorPresent, whpxHypervisorPresent);
+
     private static bool IsWhpxAvailable()
     {
         try
         {
-            string system32 = Environment.GetFolderPath(Environment.SpecialFolder.System);
-            bool dllPresent = File.Exists(Path.Combine(system32, "WinHvPlatform.dll"));
-            if (!dllPresent)
-            {
-                return false;
-            }
-
-            using RegistryKey? hvHost = Registry.LocalMachine.OpenSubKey(
-                @"SYSTEM\CurrentControlSet\Services\HvHost");
-            return hvHost is not null;
+            int result = Win32.WHvGetCapability(0, out int present, sizeof(int), out uint written);
+            return result >= 0 && written >= sizeof(int) && present != 0;
         }
-        catch (Exception)
-        {
-            return false;
-        }
+        catch (DllNotFoundException) { return false; }
+        catch (EntryPointNotFoundException) { return false; }
+        catch (BadImageFormatException) { return false; }
     }
 
     private static bool IsHyperVAvailable()
