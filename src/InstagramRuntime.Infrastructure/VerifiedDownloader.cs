@@ -42,6 +42,10 @@ public sealed class VerifiedDownloader : IDownloader
     {
         if (url is null) throw new ArgumentNullException(nameof(url));
         if (string.IsNullOrWhiteSpace(destinationPath)) throw new ArgumentException("Destination path is required.", nameof(destinationPath));
+        if (string.IsNullOrWhiteSpace(expectedSha256Hex) && string.IsNullOrWhiteSpace(expectedSha1Hex))
+            throw new ArgumentException("A trusted checksum is required for a verified download.");
+        if (url.Scheme != Uri.UriSchemeHttps)
+            throw new ArgumentException("Only HTTPS downloads are supported.", nameof(url));
 
         string? directory = Path.GetDirectoryName(destinationPath);
         if (!string.IsNullOrEmpty(directory))
