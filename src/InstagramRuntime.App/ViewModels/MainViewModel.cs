@@ -47,8 +47,8 @@ public sealed class MainViewModel : ViewModelBase
         Home = new HomeViewModel(emulator, instagram, logger);
         DeviceManager = new DeviceManagerViewModel(settings, configStore, avdManager, emulator, logger);
         Settings = new SettingsViewModel(settings, configStore, logger);
-        Storage = new StorageViewModel(settings, emulator is IAdbClient ? (IAdbClient)emulator : throw new InvalidOperationException("AdbClient required."), logger);
-        FileSharing = new FileSharingViewModel(sharedFolder, emulator is IAdbClient ? (IAdbClient)emulator : throw new InvalidOperationException("AdbClient required."), logger);
+        Storage = new StorageViewModel(settings, adb, logger);
+        FileSharing = new FileSharingViewModel(sharedFolder, adb, logger);
         Diagnostics = new DiagnosticsViewModel(diagnostics, logger);
         Logs = new LogsViewModel(clipboard, logger);
         About = new AboutViewModel();
