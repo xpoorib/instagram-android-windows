@@ -22,7 +22,7 @@ internal sealed class FakeLogger : IAppLogger
     public void Trace(string category, string message) => Log(LogLevel.Trace, category, message);
     public void Debug(string category, string message) => Log(LogLevel.Debug, category, message);
     public void Information(string category, string message) => Log(LogLevel.Information, category, message);
-    public void Warning(string category, string message) => Log(LogLevel.Warning, category, message);
+    public void Warning(string category, string message, Exception? exception = null) => Log(LogLevel.Warning, category, message);
     public void Error(string category, string message, Exception? exception = null) => Log(LogLevel.Error, category, message);
 }
 

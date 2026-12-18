@@ -14,7 +14,7 @@ public interface IAppLogger
     void Trace(string category, string message);
     void Debug(string category, string message);
     void Information(string category, string message);
-    void Warning(string category, string message);
+    void Warning(string category, string message, Exception? exception = null);
     void Error(string category, string message, Exception? exception = null);
 }
 

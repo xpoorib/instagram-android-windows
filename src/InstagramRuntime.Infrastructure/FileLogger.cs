@@ -74,7 +74,22 @@ public sealed class FileLogger : IAppLogger
     public void Trace(string category, string message) => Log(LogLevel.Trace, category, message);
     public void Debug(string category, string message) => Log(LogLevel.Debug, category, message);
     public void Information(string category, string message) => Log(LogLevel.Information, category, message);
-    public void Warning(string category, string message) => Log(LogLevel.Warning, category, message);
+    public void Warning(string category, string message, Exception? exception = null)
+    {
+        if (exception is null)
+        {
+            Log(LogLevel.Warning, category, message);
+            return;
+        }
+
+        var properties = new Dictionary<string, object?>
+        {
+            ["exceptionType"] = exception.GetType().FullName,
+            ["exceptionMessage"] = exception.Message,
+            ["stackTrace"] = exception.StackTrace
+        };
+        Log(LogLevel.Warning, category, message, properties);
+    }
 
     public void Error(string category, string message, Exception? exception = null)
     {
