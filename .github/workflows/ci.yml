@@ -62,6 +62,15 @@ jobs:
               if ($process.MainWindowTitle -eq "Instagram Runtime for Windows") { $started = $true; break }
             }
             if (-not $started) { throw "Application main window did not appear within 45 seconds; title: $($process.MainWindowTitle)" }
+          } catch {
+            $detail = $_.Exception.Message.Replace('%', '%25').Replace("`r", '%0D').Replace("`n", '%0A')
+            Write-Output "::error::$detail"
+            $events = Get-WinEvent -FilterHashtable @{LogName='Application'; StartTime=(Get-Date).AddMinutes(-3)} -ErrorAction SilentlyContinue | Where-Object { $_.Message -match 'InstagramRuntime' } | Select-Object -First 2
+            foreach ($event in $events) {
+              $message = $event.Message.Replace('%', '%25').Replace("`r", '%0D').Replace("`n", '%0A')
+              Write-Output "::error::$message"
+            }
+            throw
           } finally {
             if (-not $process.HasExited) { Stop-Process -Id $process.Id -Force }
           }
