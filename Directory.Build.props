@@ -1,0 +1,13 @@
+<Project>
+  <PropertyGroup>
+    <LangVersion>latest</LangVersion>
+    <Nullable>enable</Nullable>
+    <!-- Implicit usings are disabled on purpose: explicit usings avoid
+         ambiguity errors (e.g. System.IO.Path vs System.Windows.Shapes.Path)
+         and keep every dependency visible. -->
+    <ImplicitUsings>disable</ImplicitUsings>
+    <TreatWarningsAsErrors>false</TreatWarningsAsErrors>
+    <Deterministic>true</Deterministic>
+    <SignAssembly>false</SignAssembly>
+  </PropertyGroup>
+</Project>

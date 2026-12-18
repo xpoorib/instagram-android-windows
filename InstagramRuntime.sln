@@ -1,0 +1,60 @@
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.0.31903.59
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "InstagramRuntime.Core", "src\InstagramRuntime.Core\InstagramRuntime.Core.csproj", "{3E9616EF-12B1-4E9D-9EF0-FEC68599F967}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "InstagramRuntime.Infrastructure", "src\InstagramRuntime.Infrastructure\InstagramRuntime.Infrastructure.csproj", "{53174AC3-E3BE-44C3-AE56-6C33F0D96D55}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "InstagramRuntime.Android", "src\InstagramRuntime.Android\InstagramRuntime.Android.csproj", "{454ABD74-9C38-4A0F-84A5-BBE19E5ED74A}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "InstagramRuntime.Windows", "src\InstagramRuntime.Windows\InstagramRuntime.Windows.csproj", "{B90C8D69-ED12-4FDC-ACE8-21308A455A17}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "InstagramRuntime.Diagnostics", "src\InstagramRuntime.Diagnostics\InstagramRuntime.Diagnostics.csproj", "{0F56804F-5770-4338-9B12-B3C0AAE589E8}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "InstagramRuntime.App", "src\InstagramRuntime.App\InstagramRuntime.App.csproj", "{2BAAFC3F-2E4D-461A-B7A3-CE2CB5D0575C}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "InstagramRuntime.UnitTests", "tests\InstagramRuntime.UnitTests\InstagramRuntime.UnitTests.csproj", "{484C052F-178F-483A-A68E-AEFCA5B96FF4}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "InstagramRuntime.IntegrationTests", "tests\InstagramRuntime.IntegrationTests\InstagramRuntime.IntegrationTests.csproj", "{027B0A59-0F09-448C-A36A-A98F45352BF4}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{3E9616EF-12B1-4E9D-9EF0-FEC68599F967}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{3E9616EF-12B1-4E9D-9EF0-FEC68599F967}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{3E9616EF-12B1-4E9D-9EF0-FEC68599F967}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{3E9616EF-12B1-4E9D-9EF0-FEC68599F967}.Release|Any CPU.Build.0 = Release|Any CPU
+		{53174AC3-E3BE-44C3-AE56-6C33F0D96D55}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{53174AC3-E3BE-44C3-AE56-6C33F0D96D55}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{53174AC3-E3BE-44C3-AE56-6C33F0D96D55}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{53174AC3-E3BE-44C3-AE56-6C33F0D96D55}.Release|Any CPU.Build.0 = Release|Any CPU
+		{454ABD74-9C38-4A0F-84A5-BBE19E5ED74A}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{454ABD74-9C38-4A0F-84A5-BBE19E5ED74A}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{454ABD74-9C38-4A0F-84A5-BBE19E5ED74A}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{454ABD74-9C38-4A0F-84A5-BBE19E5ED74A}.Release|Any CPU.Build.0 = Release|Any CPU
+		{B90C8D69-ED12-4FDC-ACE8-21308A455A17}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{B90C8D69-ED12-4FDC-ACE8-21308A455A17}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{B90C8D69-ED12-4FDC-ACE8-21308A455A17}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{B90C8D69-ED12-4FDC-ACE8-21308A455A17}.Release|Any CPU.Build.0 = Release|Any CPU
+		{0F56804F-5770-4338-9B12-B3C0AAE589E8}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{0F56804F-5770-4338-9B12-B3C0AAE589E8}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{0F56804F-5770-4338-9B12-B3C0AAE589E8}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{0F56804F-5770-4338-9B12-B3C0AAE589E8}.Release|Any CPU.Build.0 = Release|Any CPU
+		{2BAAFC3F-2E4D-461A-B7A3-CE2CB5D0575C}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{2BAAFC3F-2E4D-461A-B7A3-CE2CB5D0575C}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{2BAAFC3F-2E4D-461A-B7A3-CE2CB5D0575C}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{2BAAFC3F-2E4D-461A-B7A3-CE2CB5D0575C}.Release|Any CPU.Build.0 = Release|Any CPU
+		{484C052F-178F-483A-A68E-AEFCA5B96FF4}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{484C052F-178F-483A-A68E-AEFCA5B96FF4}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{484C052F-178F-483A-A68E-AEFCA5B96FF4}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{484C052F-178F-483A-A68E-AEFCA5B96FF4}.Release|Any CPU.Build.0 = Release|Any CPU
+		{027B0A59-0F09-448C-A36A-A98F45352BF4}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{027B0A59-0F09-448C-A36A-A98F45352BF4}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{027B0A59-0F09-448C-A36A-A98F45352BF4}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{027B0A59-0F09-448C-A36A-A98F45352BF4}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+EndGlobal

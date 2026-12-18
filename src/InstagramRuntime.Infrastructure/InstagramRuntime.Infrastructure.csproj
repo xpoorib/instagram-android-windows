@@ -1,0 +1,15 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <RootNamespace>InstagramRuntime.Infrastructure</RootNamespace>
+    <AssemblyName>InstagramRuntime.Infrastructure</AssemblyName>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <NoWarn>$(NoWarn);CS1591</NoWarn>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\InstagramRuntime.Core\InstagramRuntime.Core.csproj" />
+  </ItemGroup>
+
+</Project>
