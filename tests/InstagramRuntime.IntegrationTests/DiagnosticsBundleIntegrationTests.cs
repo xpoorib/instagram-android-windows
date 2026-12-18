@@ -26,18 +26,18 @@ public sealed class DiagnosticsBundleIntegrationTests
         public bool HasPlatformTools => false;
         public bool HasEmulator => false;
         public bool IsInstalled(string packagePath) => false;
-        public Task InstallCommandLineToolsAsync(IProgress<string>? progress = null, System.Threading.CancellationToken cancellationToken = default) => Task.CompletedTask;
-        public Task InstallPackagesAsync(IEnumerable<string> packagePaths, IProgress<string>? progress = null, System.Threading.CancellationToken cancellationToken = default) => Task.CompletedTask;
-        public Task AcceptLicensesAsync(System.Threading.CancellationToken cancellationToken = default) => Task.CompletedTask;
-        public Task<IReadOnlyList<string>> GetInstalledPackagesAsync(System.Threading.CancellationToken cancellationToken = default)
-            => Task.FromResult<IReadOnlyList<string>>(System.Array.Empty<string>());
+        public Task InstallCommandLineToolsAsync(IProgress<string>? progress = null, CancellationToken cancellationToken = default) => Task.CompletedTask;
+        public Task InstallPackagesAsync(IEnumerable<string> packagePaths, IProgress<string>? progress = null, CancellationToken cancellationToken = default) => Task.CompletedTask;
+        public Task AcceptLicensesAsync(CancellationToken cancellationToken = default) => Task.CompletedTask;
+        public Task<IReadOnlyList<string>> GetInstalledPackagesAsync(CancellationToken cancellationToken = default)
+            => Task.FromResult<IReadOnlyList<string>>(Array.Empty<string>());
     }
 
     private sealed class StubAvdManager : IAvdManager
     {
         public string AvdHome => Path.Combine(Path.GetTempPath(), "irg-it-avd");
-        public Task CreateAsync(string name, string systemImage, string deviceProfile, AvdHardwareProfile hardware, IProgress<string>? progress = null, System.Threading.CancellationToken cancellationToken = default) => Task.CompletedTask;
-        public IReadOnlyList<AvdInfo> List() => System.Array.Empty<AvdInfo>();
+        public Task CreateAsync(string name, string systemImage, string deviceProfile, AvdHardwareProfile hardware, IProgress<string>? progress = null, CancellationToken cancellationToken = default) => Task.CompletedTask;
+        public IReadOnlyList<AvdInfo> List() => Array.Empty<AvdInfo>();
         public AvdInfo? Get(string name) => null;
         public void ApplyHardwareProfile(string name, AvdHardwareProfile hardware) { }
         public void Delete(string name) { }
@@ -47,25 +47,25 @@ public sealed class DiagnosticsBundleIntegrationTests
     {
         public InstagramRuntime.Core.Enums.EmulatorState State => InstagramRuntime.Core.Enums.EmulatorState.Stopped;
         public int? ProcessId => null;
-        public event System.EventHandler<InstagramRuntime.Core.Enums.EmulatorState>? StateChanged;
-        public Task StartAsync(IProgress<string>? progress = null, System.Threading.CancellationToken cancellationToken = default) => Task.CompletedTask;
-        public Task StopAsync(System.Threading.CancellationToken cancellationToken = default) => Task.CompletedTask;
-        public Task RestartAsync(IProgress<string>? progress = null, System.Threading.CancellationToken cancellationToken = default) => Task.CompletedTask;
+        public event EventHandler<InstagramRuntime.Core.Enums.EmulatorState>? StateChanged;
+        public Task StartAsync(IProgress<string>? progress = null, CancellationToken cancellationToken = default) => Task.CompletedTask;
+        public Task StopAsync(CancellationToken cancellationToken = default) => Task.CompletedTask;
+        public Task RestartAsync(IProgress<string>? progress = null, CancellationToken cancellationToken = default) => Task.CompletedTask;
     }
 
     private sealed class StubAdb : IAdbClient
     {
-        public Task<IReadOnlyList<AdbDevice>> GetDevicesAsync(System.Threading.CancellationToken cancellationToken = default)
-            => Task.FromResult<IReadOnlyList<AdbDevice>>(System.Array.Empty<AdbDevice>());
-        public Task<string> ShellAsync(System.Threading.CancellationToken cancellationToken = default, params string[] arguments) => Task.FromResult(string.Empty);
-        public Task WaitForBootAsync(System.TimeSpan timeout, System.Threading.CancellationToken cancellationToken = default) => Task.CompletedTask;
-        public Task<bool> IsPackageInstalledAsync(string packageName, System.Threading.CancellationToken cancellationToken = default) => Task.FromResult(false);
-        public Task InstallApkAsync(string apkPath, System.Threading.CancellationToken cancellationToken = default) => Task.CompletedTask;
-        public Task PushAsync(string localPath, string remotePath, System.Threading.CancellationToken cancellationToken = default) => Task.CompletedTask;
-        public Task PullAsync(string remotePath, string localPath, System.Threading.CancellationToken cancellationToken = default) => Task.CompletedTask;
-        public Task<byte[]> ScreenshotAsync(System.Threading.CancellationToken cancellationToken = default) => Task.FromResult(System.Array.Empty<byte>());
-        public Task LaunchAppAsync(string packageName, System.Threading.CancellationToken cancellationToken = default) => Task.CompletedTask;
-        public Task StartActivityAsync(string action, string dataUri, System.Threading.CancellationToken cancellationToken = default) => Task.CompletedTask;
+        public Task<IReadOnlyList<AdbDevice>> GetDevicesAsync(CancellationToken cancellationToken = default)
+            => Task.FromResult<IReadOnlyList<AdbDevice>>(Array.Empty<AdbDevice>());
+        public Task<string> ShellAsync(CancellationToken cancellationToken = default, params string[] arguments) => Task.FromResult(string.Empty);
+        public Task WaitForBootAsync(TimeSpan timeout, CancellationToken cancellationToken = default) => Task.CompletedTask;
+        public Task<bool> IsPackageInstalledAsync(string packageName, CancellationToken cancellationToken = default) => Task.FromResult(false);
+        public Task InstallApkAsync(string apkPath, CancellationToken cancellationToken = default) => Task.CompletedTask;
+        public Task PushAsync(string localPath, string remotePath, CancellationToken cancellationToken = default) => Task.CompletedTask;
+        public Task PullAsync(string remotePath, string localPath, CancellationToken cancellationToken = default) => Task.CompletedTask;
+        public Task<byte[]> ScreenshotAsync(CancellationToken cancellationToken = default) => Task.FromResult(Array.Empty<byte>());
+        public Task LaunchAppAsync(string packageName, CancellationToken cancellationToken = default) => Task.CompletedTask;
+        public Task StartActivityAsync(string action, string dataUri, CancellationToken cancellationToken = default) => Task.CompletedTask;
     }
 
     [Fact]
