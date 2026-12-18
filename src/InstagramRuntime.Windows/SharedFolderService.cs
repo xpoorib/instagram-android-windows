@@ -4,7 +4,6 @@ using System.IO;
 using System.Linq;
 using System.Threading;
 using System.Threading.Tasks;
-using InstagramRuntime.Android;
 using InstagramRuntime.Core.Abstractions;
 using InstagramRuntime.Core.Models;
 
